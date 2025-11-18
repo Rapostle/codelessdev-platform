@@ -1,0 +1,31 @@
+{
+  "name": "codelessdev-platform",
+  "version": "1.0.0",
+  "description": "Token deployment platform with liquidity lock and DEX integration",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "deploy:contracts": "hardhat run scripts/deploy.js",
+    "compile": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "keywords": [
+    "token",
+    "crypto",
+    "blockchain",
+    "defi",
+    "bsc",
+    "ethereum"
+  ],
+  "author": "CodelessDev",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0"
+  }
+}

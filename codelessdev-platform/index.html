@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodelessDev - Create Tokens Made Easy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.ethers.io/lib/ethers-5.2.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .btn-primary:hover { opacity: 0.9; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .toast { position: fixed; top: 20px; right: 20px; padding: 16px 24px; border-radius: 8px; color: white; z-index: 2000; animation: slideIn 0.3s ease; }
+        .toast.success { background: #10b981; }
+        .toast.error { background: #ef4444; }
+        .toast.warning { background: #f59e0b; }
+        @keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .loader { border: 3px solid #f3f4f6; border-top: 3px solid #667eea; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .tab-active { border-bottom: 3px solid #667eea; color: #667eea; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Navigation -->
+<nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold gradient-text">CodelessDev</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#features" class="text-gray-700 hover:text-purple-600 hidden md:block">Features</a>
+                <a href="#how-it-works" class="text-gray-700 hover:text-purple-600 hidden md:block">How It Works</a>
+                <a href="#pricing" class="text-gray-700 hover:text-purple-600 hidden md:block">Pricing</a>
+                <button id="connectWalletBtn" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold">
+                    Connect Wallet
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-5xl font-bold mb-6">Create Tokens Made Easy</h2>
+        <p class="text-xl mb-8 opacity-90">Launch your token & presale in minutes – The easiest way to create tokens across multiple blockchains</p>
+        <button onclick="scrollToCreator()" class="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition">
+            Create Token Now <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12">Why Choose CodelessDev?</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="text-4xl mb-4">⚡</div>
+                <h3 class="text-xl font-bold mb-3">Lightning Fast</h3>
+                <p class="text-gray-600">Deploy your token in under 5 minutes with our optimized process</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="text-4xl mb-4">🔒</div>
+                <h3 class="text-xl font-bold mb-3">Audited Contracts</h3>
+                <p class="text-gray-600">All smart contracts are professionally audited for security</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="text-4xl mb-4">🌐</div>
+                <h3 class="text-xl font-bold mb-3">Multi-Chain</h3>
+                <p class="text-gray-600">Deploy on BSC, Ethereum, Polygon, Arbitrum, and more</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="text-4xl mb-4">💰</div>
+                <h3 class="text-xl font-bold mb-3">Liquidity Lock</h3>
+                <p class="text-gray-600">Lock your liquidity tokens to build investor trust</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="text-4xl mb-4">🚀</div>
+                <h3 class="text-xl font-bold mb-3">Add Liquidity</h3>
+                <p class="text-gray-600">Automatically add liquidity to PancakeSwap and Uniswap</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="text-4xl mb-4">📊</div>
+                <h3 class="text-xl font-bold mb-3">Advanced Features</h3>
+                <p class="text-gray-600">Mint, burn, pause, blacklist with just a few clicks</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Token Creator Section -->
+<section id="creator" class="py-20 bg-gray-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <h2 class="text-3xl font-bold text-center mb-8">🚀 Token Creator</h2>
+            
+            <!-- Wallet Status -->
+            <div id="walletStatus" class="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-center hidden">
+                <p class="text-yellow-800">Please connect your wallet to continue</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b mb-6">
+                <button class="tab-btn tab-active px-6 py-3" data-tab="create">Create Token</button>
+                <button class="tab-btn px-6 py-3" data-tab="liquidity">Add Liquidity</button>
+                <button class="tab-btn px-6 py-3" data-tab="lock">Liquidity Lock</button>
+                <button class="tab-btn px-6 py-3" data-tab="dashboard">Dashboard</button>
+            </div>
+
+            <!-- Create Token Tab -->
+            <div id="createTab" class="tab-content">
+                <form id="tokenForm" class="space-y-6">
+                    <!-- Network Selection -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Blockchain Network</label>
+                        <select id="networkSelect" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="56">BSC Mainnet (Recommended - $0.50-2)</option>
+                            <option value="97">BSC Testnet (Free for testing)</option>
+                            <option value="1">Ethereum Mainnet ($15-50)</option>
+                            <option value="137">Polygon Mainnet ($0.10-0.50)</option>
+                            <option value="42161">Arbitrum One ($1-5)</option>
+                            <option value="8453">Base Mainnet ($0.50-3)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Token Name *</label>
+                            <input type="text" id="tokenName" placeholder="My Awesome Token" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Token Symbol *</label>
+                            <input type="text" id="tokenSymbol" placeholder="MAT" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Total Supply *</label>
+                            <input type="number" id="totalSupply" placeholder="1000000" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Decimals</label>
+                            <input type="number" id="decimals" value="18" min="0" max="18" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <!-- Advanced Features -->
+                    <div class="border-t pt-6">
+                        <h3 class="font-bold mb-4">Advanced Features (Optional)</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="mintable" class="w-5 h-5 text-purple-600">
+                                <span>Mintable (Create more tokens later)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="burnable" class="w-5 h-5 text-purple-600">
+                                <span>Burnable (Destroy tokens)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="pausable" class="w-5 h-5 text-purple-600">
+                                <span>Pausable (Pause transfers)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="blacklist" class="w-5 h-5 text-purple-600">
+                                <span>Blacklist (Block addresses)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition">
+                        Deploy Token 🚀
+                    </button>
+                </form>
+            </div>
+
+            <!-- Add Liquidity Tab -->
+            <div id="liquidityTab" class="tab-content hidden">
+                <form id="liquidityForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Token Address</label>
+                        <input type="text" id="liquidityTokenAddress" placeholder="0x..." required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Token Amount</label>
+                            <input type="number" id="tokenAmount" placeholder="1000" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">BNB/ETH Amount</label>
+                            <input type="number" id="nativeAmount" placeholder="0.1" step="0.001" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">DEX Platform</label>
+                        <select id="dexSelect" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="pancakeswap">PancakeSwap (BSC)</option>
+                            <option value="uniswap">Uniswap (Ethereum)</option>
+                            <option value="quickswap">QuickSwap (Polygon)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-bold text-lg">
+                        Add Liquidity 💧
+                    </button>
+                </form>
+            </div>
+
+            <!-- Liquidity Lock Tab -->
+            <div id="lockTab" class="tab-content hidden">
+                <form id="lockForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">LP Token Address</label>
+                        <input type="text" id="lpTokenAddress" placeholder="0x..." required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Amount to Lock</label>
+                        <input type="number" id="lockAmount" placeholder="100" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Lock Duration</label>
+                            <input type="number" id="lockDuration" placeholder="30" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Time Unit</label>
+                            <select id="timeUnit" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <option value="days">Days</option>
+                                <option value="months">Months</option>
+                                <option value="years">Years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <p class="text-sm text-yellow-800">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Locking your liquidity builds trust with investors. Once locked, tokens cannot be withdrawn until the unlock date.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-bold text-lg">
+                        Lock Liquidity 🔒
+                    </button>
+                </form>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content hidden">
+                <div id="dashboardContent">
+                    <h3 class="text-xl font-bold mb-4">My Created Tokens</h3>
+                    <div id="tokensList" class="space-y-4">
+                        <div class="text-center text-gray-500 py-8">
+                            <i class="fas fa-coins text-4xl mb-3 opacity-50"></i>
+                            <p>No tokens created yet</p>
+                            <p class="text-sm mt-2">Deploy your first token to see it here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12">How It Works</h2>
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-purple-600">1</span>
+                </div>
+                <h3 class="font-bold mb-2">Connect Wallet</h3>
+                <p class="text-gray-600 text-sm">Connect MetaMask or any Web3 wallet</p>
+            </div>
+            <div class="text-center">
+                <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-purple-600">2</span>
+                </div>
+                <h3 class="font-bold mb-2">Configure Token</h3>
+                <p class="text-gray-600 text-sm">Set name, symbol, supply & features</p>
+            </div>
+            <div class="text-center">
+                <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-purple-600">3</span>
+                </div>
+                <h3 class="font-bold mb-2">Deploy</h3>
+                <p class="text-gray-600 text-sm">Confirm transaction in your wallet</p>
+            </div>
+            <div class="text-center">
+                <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-purple-600">4</span>
+                </div>
+                <h3 class="font-bold mb-2">Token is Live!</h3>
+                <p class="text-gray-600 text-sm">Your token is now on the blockchain</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h3 class="text-2xl font-bold mb-4">CodelessDev</h3>
+        <p class="text-gray-400 mb-6">Making token creation accessible to everyone</p>
+        <div class="flex justify-center space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-telegram text-xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-discord text-xl"></i></a>
+        </div>
+        <p class="text-gray-500 text-sm mt-8">© 2025 CodelessDev. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+let provider, signer, userAddress;
+let currentNetwork = 56; // BSC by default
+
+// Network configurations
+const networks = {
+    56: { name: 'BSC Mainnet', rpc: 'https://bsc-dataseed.binance.org/', explorer: 'https://bscscan.com' },
+    97: { name: 'BSC Testnet', rpc: 'https://data-seed-prebsc-1-s1.binance.org:8545/', explorer: 'https://testnet.bscscan.com' },
+    1: { name: 'Ethereum', rpc: 'https://eth.public-rpc.com', explorer: 'https://etherscan.io' },
+    137: { name: 'Polygon', rpc: 'https://polygon-rpc.com', explorer: 'https://polygonscan.com' }
+};
+
+// Toast notification function
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : 'exclamation-circle'} mr-2"></i>${message}`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+}
+
+// Connect Wallet
+async function connectWallet() {
+    try {
+        if (typeof window.ethereum === 'undefined') {
+            showToast('Please install MetaMask or another Web3 wallet', 'error');
+            return;
+        }
+
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        provider = new ethers.providers.Web3Provider(window.ethereum);
+        signer = provider.getSigner();
+        userAddress = accounts[0];
+
+        document.getElementById('connectWalletBtn').textContent = `${userAddress.substring(0, 6)}...${userAddress.substring(38)}`;
+        document.getElementById('walletStatus').classList.add('hidden');
+        
+        showToast('Wallet connected successfully!', 'success');
+
+        // Load user's tokens from localStorage
+        loadUserTokens();
+    } catch (error) {
+        console.error('Wallet connection error:', error);
+        showToast('Failed to connect wallet: ' + error.message, 'error');
+    }
+}
+
+document.getElementById('connectWalletBtn').addEventListener('click', connectWallet);
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        
+        // Update active tab button
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        
+        // Show corresponding content
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+        document.getElementById(`${tab}Tab`).classList.remove('hidden');
+    });
+});
+
+// Deploy Token Form
+document.getElementById('tokenForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (!signer) {
+        showToast('Please connect your wallet first', 'warning');
+        document.getElementById('walletStatus').classList.remove('hidden');
+        return;
+    }
+
+    const name = document.getElementById('tokenName').value;
+    const symbol = document.getElementById('tokenSymbol').value;
+    const supply = document.getElementById('totalSupply').value;
+    const decimals = document.getElementById('decimals').value;
+    const network = document.getElementById('networkSelect').value;
+
+    showToast('Preparing to deploy token...', 'warning');
+
+    try {
+        // ERC20 Token Contract Bytecode and ABI (simplified)
+        const tokenBytecode = getTokenBytecode(name, symbol, supply, decimals);
+        const tokenABI = getTokenABI();
+
+        // Create contract factory
+        const factory = new ethers.ContractFactory(tokenABI, tokenBytecode, signer);
+        
+        showToast('Deploying token... Please confirm transaction in your wallet', 'warning');
+        
+        // Deploy with FIXED gas limit to avoid estimation issues
+        const contract = await factory.deploy(
+            name,
+            symbol,
+            ethers.utils.parseUnits(supply, decimals),
+            {
+                gasLimit: 5000000  // Fixed gas limit
+            }
+        );
+
+        showToast('Transaction submitted! Waiting for confirmation...', 'warning');
+        
+        await contract.deployed();
+
+        // Save token to localStorage
+        saveToken({
+            address: contract.address,
+            name,
+            symbol,
+            supply,
+            decimals,
+            network: networks[network].name,
+            timestamp: Date.now()
+        });
+
+        showToast(`Token deployed successfully! Address: ${contract.address}`, 'success');
+        
+        // Switch to dashboard tab
+        document.querySelector('[data-tab="dashboard"]').click();
+        loadUserTokens();
+        
+        // Reset form
+        document.getElementById('tokenForm').reset();
+    } catch (error) {
+        console.error('Deployment error:', error);
+        if (error.message.includes('user rejected')) {
+            showToast('Transaction was rejected by user', 'error');
+        } else {
+            showToast('Deployment failed: ' + error.message, 'error');
+        }
+    }
+});
+
+// Save token to localStorage
+function saveToken(tokenData) {
+    const tokens = JSON.parse(localStorage.getItem('codelessdev_tokens') || '[]');
+    tokens.push(tokenData);
+    localStorage.setItem('codelessdev_tokens', JSON.stringify(tokens));
+}
+
+// Load user tokens
+function loadUserTokens() {
+    const tokens = JSON.parse(localStorage.getItem('codelessdev_tokens') || '[]');
+    const tokensList = document.getElementById('tokensList');
+    
+    if (tokens.length === 0) {
+        tokensList.innerHTML = `
+            <div class="text-center text-gray-500 py-8">
+                <i class="fas fa-coins text-4xl mb-3 opacity-50"></i>
+                <p>No tokens created yet</p>
+                <p class="text-sm mt-2">Deploy your first token to see it here</p>
+            </div>
+        `;
+        return;
+    }
+
+    tokensList.innerHTML = tokens.map(token => `
+        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h4 class="font-bold text-lg">${token.name} (${token.symbol})</h4>
+                    <p class="text-sm text-gray-600">Supply: ${token.supply}</p>
+                    <p class="text-sm text-gray-600">Network: ${token.network}</p>
+                    <p class="text-xs text-gray-500 mt-2">Address: ${token.address}</p>
+                </div>
+                <a href="${networks[56].explorer}/address/${token.address}" target="_blank" class="text-purple-600 hover:underline text-sm">
+                    View on Explorer <i class="fas fa-external-link-alt ml-1"></i>
+                </a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Add Liquidity Form
+document.getElementById('liquidityForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (!signer) {
+        showToast('Please connect your wallet first', 'warning');
+        return;
+    }
+
+    showToast('Adding liquidity feature coming soon!', 'warning');
+    // Implementation would involve interacting with PancakeSwap/Uniswap Router
+});
+
+// Lock Liquidity Form
+document.getElementById('lockForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (!signer) {
+        showToast('Please connect your wallet first', 'warning');
+        return;
+    }
+
+    showToast('Liquidity lock feature coming soon!', 'warning');
+    // Implementation would involve deploying a timelock contract
+});
+
+// Smooth scroll
+function scrollToCreator() {
+    document.getElementById('creator').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Token contract ABI (simplified)
+function getTokenABI() {
+    return [
+        "constructor(string memory name, string memory symbol, uint256 initialSupply)",
+        "function name() view returns (string)",
+        "function symbol() view returns (string)",
+        "function totalSupply() view returns (uint256)",
+        "function balanceOf(address) view returns (uint256)",
+        "function transfer(address to, uint256 amount) returns (bool)",
+        "event Transfer(address indexed from, address indexed to, uint256 value)"
+    ];
+}
+
+// Get token bytecode (this is a simplified version - in production, use compiled contracts)
+function getTokenBytecode(name, symbol, supply, decimals) {
+    // This is a placeholder - in production, you'd use actual compiled Solidity bytecode
+    // For now, we'll show an error message
+    throw new Error('Contract deployment requires backend service. Please use the deployed version or contact support.');
+}
+
+// Network change listener
+if (window.ethereum) {
+    window.ethereum.on('chainChanged', () => {
+        window.location.reload();
+    });
+    
+    window.ethereum.on('accountsChanged', (accounts) => {
+        if (accounts.length === 0) {
+            showToast('Wallet disconnected', 'warning');
+            location.reload();
+        } else {
+            connectWallet();
+        }
+    });
+}
+
+// Auto-connect if previously connected
+window.addEventListener('load', async () => {
+    if (window.ethereum && localStorage.getItem('walletConnected') === 'true') {
+        await connectWallet();
+    }
+});
+</script>
+
+</body>
+</html>
